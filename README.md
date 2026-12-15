@@ -4,9 +4,11 @@ Bản dịch tiếng Việt không chính thức cho một bản game trên Epic
 
 ## V2
 
-V2 ưu tiên tên trang bị, cài đặt, kỹ năng, nhiệm vụ và chế tác. Tên kỹ năng chủ động, nhiều tên riêng và thuật ngữ giao dịch được giữ bằng tiếng Anh để tiện tra cứu. Hội thoại giữ nguyên bản dịch V1.
+V2 ưu tiên tên trang bị, cài đặt, kỹ năng, nhiệm vụ và chế tác. Tên kỹ năng chủ động, nhiều tên riêng và thuật ngữ giao dịch được giữ bằng tiếng Anh để tiện tra cứu.
 
-Nếu đang dùng V1, hãy khôi phục bản gốc cùng phiên bản trước khi dựng V2. Giữ riêng bản sao lưu gốc để có thể gỡ bản dịch.
+Bản cập nhật V2 chỉnh 9.091 vị trí, gồm giao diện, cài đặt và thông báo hệ thống. Checkpoint được dịch là “Điểm hồi sinh”.
+
+Nếu đang dùng V1 hoặc bản V2 cũ, hãy khôi phục bản gốc cùng phiên bản trước khi dựng V2. Giữ riêng bản sao lưu gốc để có thể gỡ bản dịch.
 
 ## Dựng gói trên Windows
 
@@ -31,7 +33,7 @@ Việc thay tài nguyên có thể gây lỗi hoặc bị launcher ghi đè. Hã
 
 ## Dữ liệu
 
-- `vi.json` chứa 117.910 chuỗi thay thế duy nhất, gồm cả biến thể định dạng.
+- `vi.json` chứa 118.690 chuỗi thay thế duy nhất, gồm cả biến thể định dạng.
 - `patch.json` ánh xạ vị trí trong bản game tương thích tới mã chuỗi. `checksums.json` ghi mã kiểm tra của bản dựng này. Chỉnh bản dịch hoặc đổi phiên bản game cần tạo lại dữ liệu tương ứng.
 - `fonts/` gồm Kanit và Cormorant SC cùng giấy phép SIL Open Font License 1.1.
 - Công cụ sử dụng [pathofexile-dat](https://www.npmjs.com/package/pathofexile-dat). Repo không chứa bộ cài, bundle gốc hoặc gói game đã chỉnh sửa.
