@@ -2,6 +2,12 @@
 
 Bản dịch tiếng Việt không chính thức cho một bản game trên Epic Games Store. Bản dịch sử dụng vị trí ngôn ngữ tiếng Anh và giữ lại một số tên riêng, thuật ngữ. Có sử dụng AI để dịch và rà soát. Chưa kiểm tra toàn bộ giao diện khi chơi.
 
+## V2
+
+V2 ưu tiên tên trang bị, cài đặt, kỹ năng, nhiệm vụ và chế tác. Tên kỹ năng chủ động, nhiều tên riêng và thuật ngữ giao dịch được giữ bằng tiếng Anh để tiện tra cứu. Hội thoại giữ nguyên bản dịch V1.
+
+Nếu đang dùng V1, hãy khôi phục bản gốc cùng phiên bản trước khi dựng V2. Giữ riêng bản sao lưu gốc để có thể gỡ bản dịch.
+
 ## Dựng gói trên Windows
 
 Cần Node.js 22 trở lên, npm, khoảng 6 GB trống và bản game gốc tương thích. Tải mã nguồn rồi chạy PowerShell trong thư mục đã giải nén. Thay đường dẫn ví dụ bằng thư mục chứa `Bundles2` và `Art` của bạn.
@@ -13,7 +19,7 @@ node .\build.mjs "D:\Games\PathOfExile2"
 
 Công cụ chỉ đọc thư mục game và tạo `package` cạnh `build.mjs`. Nếu thư mục này đã tồn tại, hãy di chuyển nó trước khi dựng lại. Chỉ dùng kết quả sau khi thấy `Verified all files in package.`
 
-Công cụ kiểm tra SHA-256 của chỉ mục game, 1.223 tài nguyên sau khi sửa và 221 file đầu ra. Nếu game đã cập nhật hoặc đã cài bản dịch khác, chỉ mục có thể không khớp. Hãy dừng khi có lỗi và không dùng gói tạo dở.
+Công cụ kiểm tra SHA-256 của chỉ mục game, 1.225 tài nguyên trong gói và 221 file đầu ra. Nếu game đã cập nhật hoặc đã cài bản dịch khác, chỉ mục có thể không khớp. Hãy dừng khi có lỗi và không dùng gói tạo dở.
 
 ## Cài và khôi phục
 
@@ -25,7 +31,7 @@ Việc thay tài nguyên có thể gây lỗi hoặc bị launcher ghi đè. Hã
 
 ## Dữ liệu
 
-- `vi.json` chứa 120.351 chuỗi thay thế duy nhất, gồm cả biến thể định dạng.
+- `vi.json` chứa 117.910 chuỗi thay thế duy nhất, gồm cả biến thể định dạng.
 - `patch.json` ánh xạ vị trí trong bản game tương thích tới mã chuỗi. `checksums.json` ghi mã kiểm tra của bản dựng này. Chỉnh bản dịch hoặc đổi phiên bản game cần tạo lại dữ liệu tương ứng.
 - `fonts/` gồm Kanit và Cormorant SC cùng giấy phép SIL Open Font License 1.1.
 - Công cụ sử dụng [pathofexile-dat](https://www.npmjs.com/package/pathofexile-dat). Repo không chứa bộ cài, bundle gốc hoặc gói game đã chỉnh sửa.
