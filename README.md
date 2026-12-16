@@ -1,18 +1,49 @@
-# Path of Exile 2 Việt hóa
+# Việt hóa Path of Exile 2
 
-Bản dịch tiếng Việt không chính thức cho một bản game trên Epic Games Store. Bản dịch sử dụng vị trí ngôn ngữ tiếng Anh và giữ lại một số tên riêng, thuật ngữ. Có sử dụng AI để dịch và rà soát. Chưa kiểm tra toàn bộ giao diện khi chơi.
+Bản Việt hóa không chính thức cho Path of Exile 2 trên Windows, dành cho bản game tương thích từ Epic Games Store. Sau khi cài, chọn **English** trong game để hiển thị tiếng Việt.
 
-## V2
+Bản dịch bao gồm giao diện, cài đặt, trang bị, chỉ số, mô tả kỹ năng, chế tác, nhiệm vụ và hội thoại. Tên kỹ năng chủ động, nhiều tên riêng và thuật ngữ giao dịch được giữ bằng tiếng Anh để bạn dễ tra cứu và trao đổi với người chơi khác.
 
-V2 ưu tiên tên trang bị, cài đặt, kỹ năng, nhiệm vụ và chế tác. Tên kỹ năng chủ động, nhiều tên riêng và thuật ngữ giao dịch được giữ bằng tiếng Anh để tiện tra cứu.
+Bản dịch có sử dụng AI để dịch và rà soát. Một số câu có thể chưa sát ngữ cảnh và chưa phải mọi màn hình đều đã được kiểm tra trong game.
 
-Đợt rà soát mới nhất chỉnh 657 cặp Anh – Việt tại 785 vị trí so với bản V2 trước. Bản này phân biệt rõ hơn điều kiện đánh trúng và bị đánh trúng, các loại điểm tích trữ và hiệu ứng kỹ năng. Tổng cộng 12.208 vị trí đã thay đổi so với bản V2 đầu tiên. Checkpoint được dịch là “Điểm hồi sinh”.
+## Trước khi cài
 
-Nếu đang dùng V1 hoặc bản V2 cũ, hãy khôi phục bản gốc cùng phiên bản trước khi dựng V2. Giữ riêng bản sao lưu gốc để có thể gỡ bản dịch.
+- Đóng game và đợi Epic Games Launcher cập nhật xong. Nếu đã cài bản dịch khác, hãy khôi phục game gốc trước khi dựng gói.
+- Cần Node.js 22 trở lên, npm và khoảng 6 GB trống để dựng gói. Dành thêm dung lượng cho bản sao lưu.
+- Repo chỉ chứa dữ liệu Việt hóa và công cụ dựng gói. Bạn cần có game trên máy.
 
-## Dựng gói trên Windows
+## Cài bằng trợ lý AI
 
-Cần Node.js 22 trở lên, npm, khoảng 6 GB trống và bản game gốc tương thích. Tải mã nguồn rồi chạy PowerShell trong thư mục đã giải nén. Thay đường dẫn ví dụ bằng thư mục chứa `Bundles2` và `Art` của bạn.
+Sao chép yêu cầu dưới đây vào một agent có quyền chạy lệnh và thao tác với tệp trên máy bạn. Nếu biết đường dẫn thư mục game, bạn có thể ghi thêm ở cuối yêu cầu.
+
+```text
+Hãy cài bản Việt hóa Path of Exile 2 trên máy Windows của tôi từ
+https://github.com/TimTini/path-of-exile-2-vietnamese
+
+1. Tìm thư mục game do Epic Games Launcher quản lý, có Bundles2 và Art.
+   Nếu không tìm được hoặc có nhiều bản, hỏi tôi đường dẫn.
+   Nếu game đang chạy hoặc launcher đang cập nhật, dừng và báo tôi.
+2. Tải mã nguồn vào thư mục mới bên ngoài game. Đọc README.md và kiểm tra
+   công cụ dựng gói, Node.js, npm và dung lượng trống.
+3. So sánh SHA-256 của Bundles2/_.index.bin với trường index trong checksums.json.
+   Nếu không khớp, dừng và báo tôi. Không bỏ qua kiểm tra hay ghi đè game.
+4. Dựng gói theo README.md. Chỉ tiếp tục khi lệnh thành công và in ra
+   “Verified all files in package.” Kiểm tra danh sách tệp và SHA-256
+   trong package với trường files của checksums.json.
+5. Sao lưu tất cả tệp sắp thay vào thư mục mới có ngày giờ bên ngoài game.
+   Giữ cấu trúc thư mục và đối chiếu SHA-256 từng bản sao với tệp gốc.
+   Nếu thiếu tệp hoặc sao lưu không khớp, dừng trước khi cài.
+6. Kiểm tra lại game vẫn đóng, không cập nhật và các tệp gốc chưa thay đổi.
+   Chép nội dung package vào thư mục game, giữ nguyên đường dẫn tương đối.
+   Chép Bundles2/_.index.bin cuối cùng. Kiểm tra SHA-256 sau cài với files.
+7. Nếu cài lỗi, khôi phục các tệp vừa thay từ bản sao lưu và kiểm tra lại.
+   Báo kết quả, đường dẫn sao lưu, cách bật tiếng Việt và cách gỡ.
+   Không tự mở game hay đăng nhập tài khoản.
+```
+
+## Cài thủ công trên Windows
+
+Tải [mã nguồn](https://github.com/TimTini/path-of-exile-2-vietnamese/archive/refs/heads/main.zip), giải nén rồi mở PowerShell trong thư mục chứa `build.mjs`. Thay đường dẫn ví dụ bằng thư mục game chứa `Bundles2` và `Art`.
 
 ```powershell
 npm.cmd ci --ignore-scripts --no-audit --no-fund
@@ -23,11 +54,15 @@ Công cụ chỉ đọc thư mục game và tạo `package` cạnh `build.mjs`. 
 
 Công cụ kiểm tra SHA-256 của chỉ mục game, 1.225 tài nguyên trong gói và 221 file đầu ra. Nếu game đã cập nhật hoặc đã cài bản dịch khác, chỉ mục có thể không khớp. Hãy dừng khi có lỗi và không dùng gói tạo dở.
 
-## Cài và khôi phục
+### Chép gói vào game
 
 1. Tắt game và đảm bảo launcher không cập nhật. Sao lưu các file gốc có cùng đường dẫn với các file trong `package` sang thư mục riêng, giữ nguyên cấu trúc.
 2. Chép nội dung `package` vào thư mục game, giữ cấu trúc `Art/Videos` và `Bundles2`. Chép `Bundles2/_.index.bin` cuối cùng.
-3. Chọn tiếng Anh trong game. Để gỡ khi vẫn ở cùng phiên bản, đóng game và chép trả bản sao lưu. Nếu game đã cập nhật, dùng chức năng xác minh file của launcher thay vì khôi phục chỉ mục cũ.
+3. Đối chiếu SHA-256 của các tệp vừa chép với mục `files` trong `checksums.json`. Khi tất cả đều khớp, mở game và chọn **English**.
+
+## Gỡ bản Việt hóa
+
+Nếu game vẫn ở cùng phiên bản, đóng game và chép trả bản sao lưu theo đúng cấu trúc thư mục, chép `Bundles2/_.index.bin` cuối cùng. Nếu game đã cập nhật, dùng chức năng xác minh file của launcher thay vì khôi phục chỉ mục cũ.
 
 Việc thay tài nguyên có thể gây lỗi hoặc bị launcher ghi đè. Hãy kiểm tra điều khoản của nhà phát hành trước khi sử dụng.
 
