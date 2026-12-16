@@ -6,7 +6,7 @@ Bản dịch tiếng Việt không chính thức cho một bản game trên Epic
 
 V2 ưu tiên tên trang bị, cài đặt, kỹ năng, nhiệm vụ và chế tác. Tên kỹ năng chủ động, nhiều tên riêng và thuật ngữ giao dịch được giữ bằng tiếng Anh để tiện tra cứu.
 
-Đợt rà soát mới nhất chỉnh 2.505 vị trí so với bản V2 trước, tập trung vào chỉ số, kỹ năng và trang bị. Tổng cộng 11.500 vị trí đã thay đổi so với bản V2 đầu tiên. Checkpoint được dịch là “Điểm hồi sinh”.
+Đợt rà soát mới nhất chỉnh 657 cặp Anh – Việt tại 785 vị trí so với bản V2 trước. Bản này phân biệt rõ hơn điều kiện đánh trúng và bị đánh trúng, các loại điểm tích trữ và hiệu ứng kỹ năng. Tổng cộng 12.208 vị trí đã thay đổi so với bản V2 đầu tiên. Checkpoint được dịch là “Điểm hồi sinh”.
 
 Nếu đang dùng V1 hoặc bản V2 cũ, hãy khôi phục bản gốc cùng phiên bản trước khi dựng V2. Giữ riêng bản sao lưu gốc để có thể gỡ bản dịch.
 
