@@ -6,7 +6,7 @@ $stage=New-Item -ItemType Directory -Path (Join-Path $dir ([guid]::NewGuid().ToS
 $node=(Get-Command node.exe).Source
 $version=& $node -v
 if($version -notmatch '^v\d+\.\d+\.\d+$' -or (Get-AuthenticodeSignature $node).Status -ne 'Valid'){throw 'Use signed Node.js for Windows'}
-Copy-Item -LiteralPath $node,'build.mjs','vi.json','patch.json','checksums.json','installer/apply.mjs','installer/original.json','fonts' -Destination $stage -Recurse
+Copy-Item -LiteralPath $node,'build.mjs','vi.json','patch.json','checksums.json','installer/apply.mjs','installer/original.json','font-delta.json','fonts/Noto-OFL.txt' -Destination $stage -Recurse
 foreach($name in 'ooz-wasm','pathofexile-dat'){
  $module=New-Item -ItemType Directory -Force -Path "$stage/node_modules/$name"
  $files=@('package.json')

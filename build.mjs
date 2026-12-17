@@ -327,15 +327,16 @@ function editTable(src, spec, wide) {
   return Buffer.concat(parts);
 }
 
-const fonts = {
-  'fontin-bold.ttf':'Kanit-Bold.ttf',
-  'fontin-regular.ttf':'Kanit-Regular.ttf',
-  'fontin-italic.ttf':'Kanit-Italic.ttf',
-  'fontin-smallcaps.ttf':'Kanit-Regular.ttf',
-  'optimusprincepssemibold.ttf':'CormorantSC-Bold.ttf',
-};
+const fonts = json('font-delta.json');
 function translate(name,src) {
-  if (name.endsWith('.ttf')) return fs.readFileSync(path.join(scriptDir,'fonts',fonts[path.basename(name)]));
+  if (name.endsWith('.ttf')) {
+    return Buffer.concat(fonts[path.basename(name)].map(op => {
+      if (typeof op === 'string') return Buffer.from(op,'base64');
+      const [start,length] = op;
+      assert(start >= 0 && length > 0 && start + length <= src.length);
+      return src.subarray(start,start + length);
+    }));
+  }
   const spec = plan[name] ?? plan[name.replace('.datcl64','.datc64')];
   if (spec.pointers) return editTable(src,spec,name.endsWith('.datcl64'));
   const chunks = [];

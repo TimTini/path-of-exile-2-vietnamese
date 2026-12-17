@@ -14,17 +14,19 @@ Bạn cần có game trên máy. Trình cài tự dựng bản Việt hóa từ 
 
 > Việc sửa tài nguyên game có thể vi phạm [điều khoản của Grinding Gear Games](https://www.pathofexile.com/legal/terms-of-use-and-privacy-policy). Hãy đọc mục 7 trước khi sử dụng. Launcher có thể ghi đè bản dịch khi cập nhật.
 
+Nếu đã cài bản trước, dùng EXE cũ để **Khôi phục bản gốc** trước khi chạy bản mới. Nếu thiếu EXE cũ, hãy xác minh tệp game bằng Epic Games Launcher.
+
 1. Đóng game và chờ Epic Games Launcher cập nhật xong. Đảm bảo bạn có quyền ghi vào thư mục game và thư mục cha.
 2. Mở **PoE2-VietHoa.exe**. Bấm **Chọn thư mục…** hoặc dán đường dẫn đến thư mục chứa cả `Bundles2` và `Art`, chẳng hạn `D:\Trò chơi\Path of Exile 2`. Bạn có thể chọn ổ đĩa khác.
-3. Bấm **Kiểm tra**. Chỉ tiếp tục khi thấy **Bản gốc tương thích**. Trình cài đối chiếu SHA-256 của 202 tệp. Nếu game đã cập nhật và không còn khớp, hãy chờ bản dịch tương thích.
+3. Bấm **Kiểm tra**. Chỉ tiếp tục khi thấy **Bản gốc tương thích**. Trình cài đối chiếu SHA-256 của 209 tệp. Nếu game đã cập nhật và không còn khớp, hãy chờ bản dịch tương thích.
 4. Bấm **Cài Việt hóa** và xác nhận đường dẫn. Trình cài tự sao lưu, kiểm tra bản sao, dựng gói và xác minh lại sau khi cài. Không mở game hay chạy cập nhật trong lúc này.
-5. Khi thấy **Đã cài và xác minh 202 tệp**, mở game và chọn **English**.
+5. Khi thấy **Đã cài và xác minh 209 tệp**, mở game và chọn **English**.
 
 Dùng Windows x64 với .NET Framework 4.8 và ổ NTFS. Dành ít nhất 11 GiB trống nếu game và thư mục tạm cùng ổ. Nếu khác ổ, cần 6 GiB trên ổ game và 5 GiB trên ổ chứa `%TEMP%`.
 
 ### Khôi phục bản gốc
 
-Giữ thư mục sao lưu nằm cạnh game. Ví dụ, nếu game nằm trong `D:\Games\PoE2`, bản sao nằm trong `D:\Games\PoE2.PoE2-VietHoa\original-9602bed98e917931`.
+Giữ thư mục sao lưu nằm cạnh game. Ví dụ, nếu game nằm trong `D:\Games\PoE2`, bản sao nằm trong `D:\Games\PoE2.PoE2-VietHoa\original-9602bed98e917931-209`.
 
 Đóng game, mở lại cùng bản EXE, chọn đúng thư mục game và bấm **Khôi phục bản gốc**. Nếu cài dở, hãy khôi phục trước khi cài lại. Nếu mất bản sao, tệp không khớp hoặc game đã cập nhật, dùng chức năng xác minh tệp của Epic Games Launcher. Không chép bản sao cũ lên phiên bản mới.
 
@@ -59,7 +61,7 @@ node .\build.mjs "D:\Games\PathOfExile2"
 
 Công cụ chỉ đọc thư mục game và tạo `package` cạnh `build.mjs`. Nếu thư mục này đã tồn tại, hãy di chuyển nó trước khi dựng lại. Chỉ dùng kết quả sau khi thấy `Verified all files in package.`
 
-Công cụ kiểm tra SHA-256 của chỉ mục game, 1.229 tài nguyên trong gói và 202 file đầu ra. Nếu game đã cập nhật hoặc đã cài bản dịch khác, chỉ mục có thể không khớp. Hãy dừng khi có lỗi và không dùng gói tạo dở.
+Công cụ kiểm tra SHA-256 của chỉ mục game, 1.242 tài nguyên trong gói và 209 file đầu ra. Nếu game đã cập nhật hoặc đã cài bản dịch khác, chỉ mục có thể không khớp. Hãy dừng khi có lỗi và không dùng gói tạo dở.
 
 ### Chép gói vào game
 
@@ -73,9 +75,9 @@ Nếu game vẫn ở cùng phiên bản, đóng game và chép trả bản sao l
 
 ## Dữ liệu
 
-- `vi.json` chứa 119.355 chuỗi thay thế duy nhất, gồm cả biến thể định dạng.
+- `vi.json` chứa 118.699 chuỗi thay thế duy nhất, gồm cả biến thể định dạng.
 - `patch.json` ánh xạ vị trí trong bản game tương thích tới mã chuỗi. `checksums.json` ghi mã kiểm tra của bản dựng này. Chỉnh bản dịch hoặc đổi phiên bản game cần tạo lại dữ liệu tương ứng.
-- `fonts/` gồm Kanit và Cormorant SC cùng giấy phép SIL Open Font License 1.1.
+- `font-delta.json` bổ sung ký tự tiếng Việt cho 18 font từ bản game trên máy. Phần bổ sung cho Noto Sans CJK JP sử dụng [Noto CJK](https://github.com/notofonts/noto-cjk) theo giấy phép trong `fonts/Noto-OFL.txt`.
 - Công cụ sử dụng [pathofexile-dat](https://www.npmjs.com/package/pathofexile-dat). Trình cài kèm Node.js, giấy phép và mã nguồn ooz-wasm. Không đóng gói bundle game gốc hay bundle đã sửa.
 
 ## Tự dựng trình cài
