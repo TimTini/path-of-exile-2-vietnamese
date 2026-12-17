@@ -13,7 +13,7 @@ const original=read('original.json'), target=read('checksums.json').files;
 const idx='Bundles2/_.index.bin';
 const files=Object.keys(original).filter(x=>x!==idx).sort().concat(idx);
 assert.deepEqual(Object.keys(original).sort(),Object.keys(target).sort());
-assert.equal(files.length,221);
+assert.equal(files.length,202);
 assert.equal(original[idx],read('checksums.json').index);
 const home=path.join(path.dirname(game),path.basename(game)+'.PoE2-VietHoa');
 const backup=path.join(home,'original-'+original[idx].slice(0,16));
@@ -55,7 +55,7 @@ function copy(root,dest,k){
 function main(){
  assert(['check','install','restore'].includes(action));
  idle();
- console.log('Đang kiểm tra phiên bản và 221 tệp…');
+ console.log('Đang kiểm tra phiên bản và 202 tệp…');
  const before={};
  for(const k of [idx,...files.slice(0,-1)]){
   const h=hash(game,k);
@@ -123,7 +123,7 @@ function main(){
    verify(game,before);
    throw e;
   }
-  console.log(install?'Đã cài và xác minh 221 tệp. Chọn English trong game.':'Đã khôi phục và xác minh 221 tệp gốc.');
+  console.log(install?'Đã cài và xác minh 202 tệp. Chọn English trong game.':'Đã khôi phục và xác minh 202 tệp gốc.');
  }finally{if(!keep)fs.rmSync(work,{recursive:true,force:true})}
 }
 try{main()}catch(e){console.error(e.message);process.exitCode=1}
